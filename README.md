@@ -1,9 +1,7 @@
 # Code for the Hyperspectral Dataset of Paintings
 
-Python code and notebooks for working with the [Hyperspectral Dataset of Paintings](DATA_DOI): preprocessing raw FX10/FX17/IQ data into ready-to-use reflectance cubes, and widgets for inspecting the cubes.
+Python code and notebooks for working with the [Hyperspectral Dataset of Paintings](10.5281/zenodo.24164442): preprocessing raw FX10/FX17/IQ data into ready-to-use reflectance cubes, and widgets for inspecting the cubes.
 
-- **Data:** [DATA_DOI] (place it in `data/`, see below)
-- **Documentation of the data:** `dataset_description.pdf` in the data record
 
 ## Structure
 
@@ -29,14 +27,13 @@ Python code and notebooks for working with the [Hyperspectral Dataset of Paintin
 
 ```bash
 conda env create -f environment.yml
-conda activate stitch
+conda activate paintings-env
 ```
 
-Tested with Python 3.14.3. The widgets are run in Jupyter Notebooks.
 
 ### 2. Data
 
-Download the dataset from [DATA_DOI] and place it in a `data/` folder, keeping its folder layout. The notebooks expect `[path or variable to edit]`. The cubes are large, so the code reads them with memory mapping where possible [and needs roughly X GB of RAM for full-size FX10 images].
+Download the dataset from Zenodo (10.5281/zenodo.24164442) and place it in a `data/` folder, keeping its folder layout (see the accompanying README.md file for dataset). 
 
 ## Preprocessing
 
@@ -50,7 +47,7 @@ Then the FX10 and FX17 strips are aligned, stitched, cropped to just the paintin
 
 ## Widgets
 
-Defined in `cube_tools.py`, with examples in [`code/cube_tools_example.ipynb`](code/cube_tools_example.ipynb). They take a cube of shape (Y, X, B), or a path to a `.npy` file.
+Defined in `cube_tools.py`, with examples in [`code/cube_tools_example.ipynb`](code/cube_tools_example.ipynb).
 
 | Widget | Purpose |
 |---|---|
@@ -58,11 +55,6 @@ Defined in `cube_tools.py`, with examples in [`code/cube_tools_example.ipynb`](c
 | `BandSurfer` | scroll through the bands of a cube |
 | `SpectralExplorer` | plot spectra by clicking or lassoing a region |
 
-
-
-## Citation
-
-If you use this code, please cite the code record ([CODE_DOI]) and the dataset ([DATA_DOI]).
 
 ## License
 
